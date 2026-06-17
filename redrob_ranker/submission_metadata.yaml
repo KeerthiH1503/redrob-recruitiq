@@ -1,0 +1,59 @@
+# Redrob Hackathon — Submission Metadata
+
+team_name: "keerthi-recruitiq"
+
+primary_contact:
+  name: "Keerthi H"
+  email: "keerthih1503@gmail.com"
+  phone: "+91-7411881503"  
+
+team_members:
+  - name: "Keerthi H"
+    email: "keerthih1503@gmail.com"
+    role: "ML Engineer / Full Stack Developer"
+
+github_repo: "https://github.com/keerthih1503/redrob-recruitiq"
+sandbox_link: "https://huggingface.co/spaces/keerthih/redrob-recruitiq"
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Local CPU"
+  cpu_cores: 4
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Ubuntu 22.04 LTS"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+  - "GitHub Copilot"
+
+ai_usage_summary: |
+  Used Claude for architectural discussion and code review.
+  All candidate data processing, scoring logic, and pipeline engineering
+  were built and tested by the team. No candidate data was fed to any LLM.
+  The ranking step makes zero external API calls.
+
+methodology_summary: |
+  RecruitIQ is a five-stage CPU-native pipeline. Stage 1 detects honeypot
+  candidates via chronological impossibility checks and expert-skill anomalies.
+  Stage 2 hard-filters domain mismatches (wrong role titles, non-India without
+  relocation). Stage 3 builds a TF-IDF index (bigram, 20K features) over career
+  descriptions + skills text and computes cosine similarity to a JD-derived
+  query. Stage 4 scores each candidate on five axes: semantic fit, technical
+  skill depth (weighted by proficiency × duration × endorsements × assessment
+  scores), career trajectory (product company signals vs services-only), 
+  experience band alignment (5-9yr peak), and location. A behavioral
+  availability multiplier (activity recency, open-to-work, response rate,
+  notice period, interview completion) modulates the base score. Full 100K
+  candidate ranking completes in ~28 seconds on CPU.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
